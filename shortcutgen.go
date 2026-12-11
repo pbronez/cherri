@@ -657,7 +657,7 @@ const (
 
 // makeDictionary creates a Shortcut dictionary value. Shortcuts only accepts a variable as a dictionary item
 // (a file) in an action argument, so fileItems is false for assigned dictionaries and the variable is inserted
-// inline as text instead.
+// inline, typed by inlineVariableItem.
 func makeDictionary(value interface{}, fileItems bool) (dictItems []WFDictionaryFieldValueItem) {
 	if value == nil {
 		return []WFDictionaryFieldValueItem{}
@@ -735,8 +735,7 @@ func makeDictionaryItem(key string, value any, fileItems bool) WFDictionaryField
 		wfValue = v
 	case varValue:
 		if !fileItems {
-			itemType = itemTypeText
-			wfValue = textTokenStringValue(v)
+			itemType, wfValue = inlineVariableItem(v)
 			break
 		}
 
@@ -750,6 +749,23 @@ func makeDictionaryItem(key string, value any, fileItems bool) WFDictionaryField
 		return WFDictionaryFieldValueItem{}
 	}
 	return buildDictionaryItem(key, itemType, wfValue)
+}
+
+// inlineVariableItem types a variable inserted inline as a dictionary item. Shortcuts keeps a number or boolean
+// item's type only in the form its own editor writes for each; it empties a dictionary or list item that holds a
+// variable, so a variable of any other type stays text.
+func inlineVariableItem(reference varValue) (dictDataType, any) {
+	switch referenceType(reference) {
+	case Integer, Float:
+		return itemTypeNumber, textTokenStringValue(reference)
+	case Bool:
+		return itemTypeBool, WFValue{
+			WFSerializationType: "WFNumberSubstitutableState",
+			Value:               variableValue(reference),
+		}
+	default:
+		return itemTypeText, textTokenStringValue(reference)
+	}
 }
 
 func buildDictionaryItem(key string, itemType dictDataType, wfValue any) WFDictionaryFieldValueItem {

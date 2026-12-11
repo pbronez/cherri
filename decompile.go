@@ -1014,6 +1014,10 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 		return bareReference(decompValue(itemValueMap["Value"]))
 	}
 
+	if reference, isReference := typedItemReference(item); isReference {
+		return reference
+	}
+
 	if isReferenceValue(itemValueMap["Value"]) {
 		return fmt.Sprintf("{%s}", itemStringValue)
 	}
@@ -1048,6 +1052,64 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 	}
 
 	return itemValue
+}
+
+// itemTypeCoercions coerce a reference to the type of the dictionary item that holds it, for when the type of what it
+// refers to is not known.
+var itemTypeCoercions = map[dictDataType]string{
+	itemTypeNumber: "number",
+	itemTypeBool:   "bool",
+}
+
+// typedItemReference is a variable that is the whole value of a number or boolean item, in the form the compiler
+// writes for each, so it is written without quotes.
+func typedItemReference(item WFDictionaryFieldValueItem) (reference bareReference, isReference bool) {
+	var itemType = dictDataType(item.WFItemType)
+	var coercion, typed = itemTypeCoercions[itemType]
+	if !typed {
+		return
+	}
+	var itemValue, isMap = item.WFValue.(map[string]interface{})
+	if !isMap {
+		return
+	}
+
+	var attachment any
+	switch itemValue["WFSerializationType"] {
+	case "WFTextTokenString":
+		attachment = soleAttachment(itemValue["Value"])
+	case "WFNumberSubstitutableState":
+		if isReferenceValue(itemValue["Value"]) {
+			attachment = itemValue["Value"].(map[string]interface{})["Value"]
+		}
+	}
+	if attachment == nil {
+		return
+	}
+
+	var value = decompValue(map[string]interface{}{
+		"Value":               attachment,
+		"WFSerializationType": "WFTextTokenAttachment",
+	})
+	if !strings.Contains(value, ".") {
+		value += "." + coercion
+	}
+
+	return bareReference(value), true
+}
+
+// soleAttachment is the attachment of a text token string that is nothing but one variable.
+func soleAttachment(value any) any {
+	var tokenString, isMap = value.(map[string]interface{})
+	if !isMap || tokenString["string"] != ObjectReplaceCharStr {
+		return nil
+	}
+	var attachments, hasAttachments = tokenString["attachmentsByRange"].(map[string]interface{})
+	if !hasAttachments || len(attachments) != 1 {
+		return nil
+	}
+
+	return attachments["{0, 1}"]
 }
 
 func decompArray(items []interface{}) (array []interface{}) {
