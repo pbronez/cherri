@@ -89,3 +89,8 @@ const Greeting = rawAction("com.example.Unknown.MakeGreeting", {
 	"Name": "World"
 })
 show(Greeting)
+const Typed = {
+	"confirmed": @confirm.bool,
+	"count": @int.number
+}
+show(Typed)

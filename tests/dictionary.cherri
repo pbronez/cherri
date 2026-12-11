@@ -154,4 +154,24 @@ if multiLineRaw.text != "raw" {
 @emptyMultiLineDictionary = {
 }
 
+// a number or boolean variable keeps its type as a dictionary value
+@typedNumber = 49
+@numberItem = {"n": @typedNumber}
+const numberItemJSON = text("{@numberItem}")
+if numberItemJSON != '{"n":49}' {
+    mustOutput("❌ FAIL: number variable value - got {numberItemJSON}, expected n to be 49", "❌ FAIL: number variable value - got {numberItemJSON}, expected n to be 49")
+}
+@typedBool = true
+@boolItem = {"b": @typedBool}
+const boolItemJSON = text("{@boolItem}")
+if boolItemJSON != '{"b":true}' {
+    mustOutput("❌ FAIL: boolean variable value - got {boolItemJSON}, expected b to be true", "❌ FAIL: boolean variable value - got {boolItemJSON}, expected b to be true")
+}
+const typedText = text("7")
+@coercedItem = {"n": typedText.number}
+const coercedItemJSON = text("{@coercedItem}")
+if coercedItemJSON != '{"n":7}' {
+    mustOutput("❌ FAIL: coerced variable value - got {coercedItemJSON}, expected n to be 7", "❌ FAIL: coerced variable value - got {coercedItemJSON}, expected n to be 7")
+}
+
 show("✅ All tests passed")
