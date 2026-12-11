@@ -421,7 +421,9 @@ func typeCheck(param *parameterDefinition, argument *actionArgument) {
 		}
 		argValueType = referenceType(reference)
 		if argValueType != param.validType && param.validType != Variable && definition.variableType != Ask {
-			if argValueType == Date && param.validType == String {
+			// Shortcuts inserts the value itself in place of a variable that is the whole of a text argument, so it
+			// keeps its type: setValue() stores a dictionary as a dictionary.
+			if param.validType == String {
 				return
 			}
 			if argValueType == Float && param.validType == Integer {
