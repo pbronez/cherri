@@ -1,0 +1,8 @@
+/*
+Home Actions
+
+Home services and characteristics are device-specific: get their #ref syntax with --refs= from a Shortcut that uses them.
+*/
+
+// [Doc]: Get State of Home Accessory: Get the current value of a `characteristic` of a home accessory `service`, such as the temperature a sensor reads. Both are a `#ref` from `--refs=`.
+action getHomeAccessoryState(&variable service: 'WFHMService', &variable characteristic: 'WFHMCharacteristic'): variable

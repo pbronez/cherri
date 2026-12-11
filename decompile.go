@@ -1382,6 +1382,9 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 			argValue = identifier
 		} else if value, found := action.WFWorkflowActionParameters[param.key]; found {
 			argValue = decompValue(value)
+			if valueMap, isMap := value.(map[string]any); isMap && param.ref && isHomeReference(valueMap) {
+				argValue = decompHomeReference(action, valueMap)
+			}
 		} else if !param.optional {
 			argValue = makeDefaultValue(param)
 		}

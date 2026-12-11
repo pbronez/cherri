@@ -982,6 +982,7 @@ var actionIncludes = []string{
 	"device",
 	"documents",
 	"dropbox",
+	"home",
 	"images",
 	"location",
 	"intelligence",
