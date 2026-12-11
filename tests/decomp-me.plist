@@ -6,6 +6,52 @@
 		<array>
 			<dict>
 				<key>WFWorkflowActionIdentifier</key>
+				<string>is.workflow.actions.gethomeaccessorystate</string>
+				<key>WFWorkflowActionParameters</key>
+				<dict>
+					<key>CustomOutputName</key>
+					<string>Office Temperature</string>
+					<key>UUID</key>
+					<string>44444444-4444-4444-8444-444444444444</string>
+					<key>WFHMCharacteristic</key>
+					<dict>
+						<key>HomeCharacteristic</key>
+						<dict>
+							<key>HMCharacteristicSerializedDataKey</key>
+							<data>
+							CjoKJgoSChAAAAAAAABAAIAAAAAAAACqEhARERERERFB
+							EYEREREREREREhAiIiIiIiJCIoIiIiIiIiIiEhAzMzMz
+							MzNDM4MzMzMzMzMz
+							</data>
+							<key>HMShortcutsSerializedDictionaryProtocol</key>
+							<string>ProtoBuf</string>
+							<key>HMShortcutsSerializedDictionaryVersion</key>
+							<string>1.0</string>
+						</dict>
+						<key>HomeIdentifier</key>
+						<string>00000000-0000-4000-8000-0000000000AA</string>
+					</dict>
+					<key>WFHMService</key>
+					<dict>
+						<key>HomeIdentifier</key>
+						<string>00000000-0000-4000-8000-0000000000AA</string>
+						<key>HomeService</key>
+						<dict>
+							<key>HMServiceSerializedDataKey</key>
+							<data>
+							CiYKEgoQAAAAAAAAQACAAAAAAAAAqhIQERERERERQRGB
+							ERERERERERIQIiIiIiIiQiKCIiIiIiIiIg==
+							</data>
+							<key>HMShortcutsSerializedDictionaryProtocol</key>
+							<string>ProtoBuf</string>
+							<key>HMShortcutsSerializedDictionaryVersion</key>
+							<string>1.0</string>
+						</dict>
+					</dict>
+				</dict>
+			</dict>
+			<dict>
+				<key>WFWorkflowActionIdentifier</key>
 				<string>is.workflow.actions.ask</string>
 				<key>WFWorkflowActionParameters</key>
 				<dict>
@@ -1661,7 +1707,7 @@
 		<array>
 			<dict>
 				<key>ActionIndex</key>
-				<integer>0</integer>
+				<integer>1</integer>
 				<key>Category</key>
 				<string>Parameter</string>
 				<key>DefaultValue</key>
@@ -1673,7 +1719,7 @@
 			</dict>
 			<dict>
 				<key>ActionIndex</key>
-				<integer>10</integer>
+				<integer>11</integer>
 				<key>Category</key>
 				<string>Parameter</string>
 				<key>DefaultValue</key>
@@ -1685,7 +1731,7 @@
 			</dict>
 			<dict>
 				<key>ActionIndex</key>
-				<integer>56</integer>
+				<integer>57</integer>
 				<key>Category</key>
 				<string>Parameter</string>
 				<key>DefaultValue</key>
