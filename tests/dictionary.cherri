@@ -20,6 +20,15 @@ if newName != "Bob" {
     mustOutput("❌ FAIL: setValue — got {newName}, expected 'Bob'", "❌ FAIL: setValue — got {newName}, expected 'Bob'")
 }
 
+// setValue with a dictionary variable nests the dictionary
+@kitchen = {"temperature": 21.5}
+@rooms = {}
+@rooms = setValue(@rooms, "kitchen", @kitchen)
+const roomsJSON = text("{@rooms}")
+if roomsJSON != '{"kitchen":{"temperature":21.5}}' {
+    mustOutput("❌ FAIL: setValue with a dictionary - got {roomsJSON}, expected a nested dictionary", "❌ FAIL: setValue with a dictionary - got {roomsJSON}, expected a nested dictionary")
+}
+
 // getDictionary from raw JSON string
 @json = '{"key": "hello", "num": 7}'
 const parsed = getDictionary(@json)
